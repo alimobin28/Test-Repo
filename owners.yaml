@@ -1,41 +1,36 @@
-# DRAFT - NOT ENFORCED.
-# No code in this repository reads this file. The repository has no Team-Based
-# RBAC, no developer teams and no folder-level permission levels. The only RBAC
-# is for application end users (database tables `roles` and `users`).
-#
-# `assignments` lists the developers who have access to a folder. No permission
-# level (Owner/Write/Read) is defined. `sensitive: true` marks a folder that
-# holds security or data-related code.
-
-developers:
-  - name: Ali Mobin
-  - name: Usman Ahmed
-
-teams: []
-
-folders:
+owners:
   - path: app/
-    assignments: [Ali Mobin]
-  - path: app/database/    # SQLite connection and schema
-    sensitive: true
-    assignments: [Ali Mobin]
-  - path: app/models/      # includes user.py: Role.has_permission
-    sensitive: true
-    assignments: [Ali Mobin]
-  - path: app/pages/       # includes users_page.py: admin-only user management
-    sensitive: true
-    assignments: [Ali Mobin]
+    team: Core
+    members: [ali_mobin28]
+
   - path: app/services/    # includes auth_service.py and all database writes
-    sensitive: true
-    assignments: [Ali Mobin, Usman Ahmed]
+    team: Services
+    access: restricted
+    members: [ali_mobin28, usman_ahmed28]
+
+  - path: app/database/    # SQLite connection and schema
+    team: Core
+    access: restricted
+
+  - path: app/models/      # includes user.py: Role.has_permission
+    team: Core
+    access: restricted
+
+  - path: app/pages/       # includes users_page.py: admin-only user management
+    team: Core
+    access: restricted
+
   - path: app/utils/       # includes session.py: session and permission helpers
-    sensitive: true
-    assignments: [Ali Mobin]
-  - path: data/            # runtime SQLite database location (*.db is git-ignored)
-    sensitive: true
-    assignments: [Ali Mobin]
+    team: Core
+    access: restricted
+
+  - path: data/            # runtime SQLite database location
+    team: Core
+    access: restricted
+
   - path: scripts/         # seed_data.py creates roles and default passwords
-    sensitive: true
-    assignments: [Ali Mobin]
+    team: Core
+    access: restricted
+
   - path: tests/           # shared: covers the service layer
-    assignments: [Ali Mobin]
+    team: Core
