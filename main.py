@@ -77,6 +77,7 @@ def show_sidebar(user):
             "🛍️ Sales Orders": "sales",
             "🧾 Invoices & Payments": "invoices",
             "📈 Reports": "reports",
+            "🙍 My Profile": "profile",
         }
 
         # Admin-only
@@ -137,6 +138,9 @@ def show_page(page_key: str):
     elif page_key == "reports":
         from app.pages.reports_page import show_reports
         show_reports()
+    elif page_key == "profile":
+        from app.pages.profile_page import show_profile
+        show_profile()
     elif page_key == "users":
         from app.pages.users_page import show_users
         show_users()
