@@ -72,6 +72,7 @@ def show_sidebar(user):
             "👥 Customers": "customers",
             "👤 Employees": "employees",
             "📋 Inventory": "inventory",
+            "⚠️ Low Stock": "low_stock",
             "🛒 Purchase Orders": "purchases",
             "🛍️ Sales Orders": "sales",
             "🧾 Invoices & Payments": "invoices",
@@ -121,6 +122,9 @@ def show_page(page_key: str):
     elif page_key == "inventory":
         from app.pages.inventory_page import show_inventory
         show_inventory()
+    elif page_key == "low_stock":
+        from app.pages.low_stock_page import show_low_stock
+        show_low_stock()
     elif page_key == "purchases":
         from app.pages.purchase_page import show_purchase_orders
         show_purchase_orders()
